@@ -1,0 +1,341 @@
+/* MARK: SIMULACIÓN DE PASE GOLD
+   Mismo aspecto que el Pase Gold real (Admin/PRUEBA/.../Pases-Gold): los colores y letras salen de la
+   invitación en variables --gp-* (las pone /Assets/js/logica/pase-gold-demo.js en la sección). */
+.pase-gold-demo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: .9rem;
+  text-align: center;
+}
+
+.pase-gold-demo[hidden] { display: none !important; }
+
+/* MARK: SIN DOBLE CONFIRMACIÓN
+   Con el Premium o el Gold, la confirmación general se oculta (aunque el motor del demo la vuelva a
+   mostrar) y su escena propia (data-pase-escena) se muda al pase con todo el ancho que tenía. */
+[data-pase-oculta] { display: none !important; }
+.pase-gold-demo--con-escena > [data-pase-escena] { justify-self: stretch; }
+
+/* La que se crea sola cuando el enlace pide un pase (?pase=premium o ?pase=gold) y el demo no la
+   trae: no tiene la clase de sección del demo, así que lleva su propio aire. */
+.pase-gold-demo--auto {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(40px, 11vw, 64px) 18px;
+}
+
+.pase-gold-demo__eyebrow {
+  margin: 0;
+  color: var(--gp-accent, inherit);
+  font-family: var(--gp-accent-font, inherit);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: .78rem;
+}
+
+.pase-gold-demo__tarjeta {
+  position: relative;
+  width: min(100%, 460px);
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  gap: .85rem;
+  padding: clamp(22px, 5.5vw, 32px) clamp(18px, 5vw, 28px);
+  color: var(--gp-text, inherit);
+  font-family: var(--gp-text-font, inherit);
+  border: 1px solid var(--gp-border, color-mix(in srgb, var(--gp-accent, #d7a835) 56%, transparent));
+  border-radius: var(--gp-radius, 20px);
+  background-color: var(--gp-card-bg, rgba(255, 255, 255, .1));
+  background-image: var(--gp-card-img, none);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .24);
+  outline: 1px solid color-mix(in srgb, var(--gp-accent, #d7a835) 35%, transparent);
+  outline-offset: -8px;
+}
+
+.pase-gold-demo__sello {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: .2rem .6rem;
+  border: 1px solid color-mix(in srgb, var(--gp-accent, #d7a835) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gp-accent, #d7a835) 14%, transparent);
+  color: var(--gp-accent, inherit);
+  font: 700 .64rem / 1.2 var(--gp-accent-font, var(--gp-text-font, inherit));
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.pase-gold-demo__icono {
+  display: block;
+  width: clamp(120px, 38vw, 160px);
+  height: auto;
+  margin: .4rem auto 0;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .3));
+}
+
+.pase-gold-demo__tarjeta h2 {
+  margin: 0;
+  color: var(--gp-title, inherit);
+  font-family: var(--gp-title-font, inherit);
+  font-size: clamp(1.45rem, 6vw, 2rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.pase-gold-demo__texto,
+.pase-gold-demo__mensaje,
+.pase-gold-demo__nota {
+  margin: 0;
+  max-width: 34ch;
+  line-height: 1.45;
+}
+
+.pase-gold-demo__mensaje:empty { display: none; }
+
+.pase-gold-demo__nota {
+  padding-top: .75rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  font-size: .82rem;
+  opacity: .86;
+}
+
+.pase-gold-demo__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  width: min(100%, 330px);
+}
+
+.pase-gold-demo__resumen span {
+  display: grid;
+  gap: .12rem;
+  min-width: 0;
+  padding: .65rem .5rem;
+  border: 1px solid color-mix(in srgb, var(--gp-accent, currentColor) 40%, transparent);
+  border-radius: calc(var(--gp-radius, 20px) * .7);
+  background: color-mix(in srgb, var(--gp-accent, #d7a835) 10%, transparent);
+}
+
+/* El estado ocupa toda la fila para que se lea de un vistazo. */
+.pase-gold-demo__resumen .pase-gold-demo__estado { grid-column: 1 / -1; }
+
+.pase-gold-demo__resumen strong {
+  color: var(--gp-title, inherit);
+  font: 700 clamp(1.1rem, 5vw, 1.45rem) / 1 var(--gp-title-font, inherit);
+  overflow-wrap: anywhere;
+}
+
+.pase-gold-demo__resumen small {
+  font-size: .7rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.pase-gold-demo[data-situacion="confirmado"] .pase-gold-demo__estado {
+  border-color: transparent;
+  background: var(--gp-button-bg, var(--gp-accent, #d7a835));
+  color: var(--gp-button-text, #fff);
+}
+
+.pase-gold-demo[data-situacion="confirmado"] .pase-gold-demo__estado strong { color: inherit; }
+
+.pase-gold-demo__qr {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  width: clamp(160px, 48vw, 220px);
+  margin: 0;
+}
+
+.pase-gold-demo__qr[hidden] { display: none; }
+
+.pase-gold-demo__qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.pase-gold-demo__qr figcaption {
+  font-size: .8rem;
+  letter-spacing: .04em;
+}
+
+/* Pase Premium: al confirmar no hay QR, se muestra su lugar apartado. */
+.pase-gold-demo__apartado {
+  display: grid;
+  gap: .2rem;
+  width: min(100%, 330px);
+  box-sizing: border-box;
+  padding: .9rem 1rem;
+  border-radius: calc(var(--gp-radius, 20px) * .7);
+  background: var(--gp-button-bg, var(--gp-accent, #d7a835));
+  color: var(--gp-button-text, #fff);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .22);
+}
+
+.pase-gold-demo__apartado[hidden] { display: none; }
+
+.pase-gold-demo__apartado strong {
+  font: 700 clamp(1.4rem, 6vw, 1.8rem) / 1 var(--gp-title-font, inherit);
+}
+
+.pase-gold-demo__apartado span {
+  font-size: .78rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Pase de cantidad (Elegante $499): el número de personas en un círculo con el color del botón y
+   una línea punteada de boleto antes del aviso de la entrada. */
+.pase-gold-demo .pase-gold-demo__cantidad {
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 26vw, 104px);
+  aspect-ratio: 1;
+  margin-top: .6rem;
+  border-radius: 50%;
+  background: var(--gp-button-bg, var(--gp-accent, #d7a835));
+  color: var(--gp-button-text, #fff);
+  font: 700 clamp(2.2rem, 10vw, 2.9rem) / 1 var(--gp-title-font, inherit);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .25);
+}
+
+.pase-gold-demo__boleto .pase-gold-demo__texto {
+  width: 100%;
+  max-width: none;
+  padding-top: .85rem;
+  border-top: 2px dashed color-mix(in srgb, var(--gp-accent, currentColor) 45%, transparent);
+}
+
+.pase-gold-demo__form {
+  display: grid;
+  justify-items: center;
+  gap: .72rem;
+  width: min(100%, 330px);
+}
+
+.pase-gold-demo__form[hidden] { display: none; }
+
+.pase-gold-demo__etiqueta {
+  display: block;
+  margin-bottom: -.35rem;
+  color: var(--gp-accent, inherit);
+  font: 700 .8rem / 1.2 var(--gp-accent-font, var(--gp-text-font, inherit));
+  letter-spacing: .06em;
+}
+
+.pase-gold-demo__etiqueta[hidden],
+.pase-gold-demo__form input[type="tel"][hidden] { display: none; }
+
+.pase-gold-demo__form input[type="tel"] {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .72rem .9rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 14px;
+  /* Un velo del mismo color de la letra: oscuro en tarjetas claras y claro en las oscuras. */
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.pase-gold-demo__form input[type="tel"]::placeholder {
+  color: inherit;
+  opacity: .62;
+}
+
+/* Asistiré / No asistiré: botones completos; el elegido se rellena con el botón de la invitación. */
+.pase-gold-demo__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .65rem;
+  width: 100%;
+}
+
+.pase-gold-demo__opciones label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 120px;
+  min-height: 48px;
+  padding: .6rem 1rem;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--gp-accent, currentColor) 55%, transparent);
+  border-radius: var(--gp-button-radius, 999px);
+  background: color-mix(in srgb, var(--gp-accent, #d7a835) 8%, transparent);
+  color: var(--gp-text, inherit);
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s, box-shadow .2s;
+}
+
+.pase-gold-demo__opciones label[hidden] { display: none; }
+
+.pase-gold-demo__opciones label:has(> input:checked) {
+  border-color: transparent;
+  background: var(--gp-button-bg, var(--gp-accent, #d7a835));
+  color: var(--gp-button-text, #fff);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+
+/* Una palomita en la elegida: se distingue aunque el botón del tema sea de un tono suave. */
+.pase-gold-demo__opciones label:has(> input:checked)::before {
+  content: "✓";
+  margin-right: .45em;
+  font-weight: 700;
+}
+
+.pase-gold-demo__opciones label:has(> input:focus-visible) {
+  outline: 2px solid var(--gp-accent, currentColor);
+  outline-offset: 3px;
+}
+
+.pase-gold-demo__opciones input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pase-gold-demo__boton,
+.pase-gold-demo__repetir {
+  min-height: 48px;
+  padding: .7rem 1.4rem;
+  border: 0;
+  border-radius: var(--gp-button-radius, 999px);
+  background: var(--gp-button-bg, var(--gp-accent, #d7a835));
+  color: var(--gp-button-text, #fff);
+  font: 700 .95rem / 1.2 var(--gp-text-font, inherit);
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .25);
+}
+
+.pase-gold-demo__repetir {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--gp-accent, currentColor) 55%, transparent);
+  color: var(--gp-text, inherit);
+  box-shadow: none;
+}
+
+.pase-gold-demo__repetir[hidden] { display: none; }
+
+.pase-gold-demo__boton:focus-visible,
+.pase-gold-demo__repetir:focus-visible {
+  outline: 2px solid var(--gp-accent, currentColor);
+  outline-offset: 3px;
+}

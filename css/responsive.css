@@ -1,0 +1,15 @@
+/* MARK: RESPONSIVO · celulares pequeños (hasta 360 px) */
+@media (max-width: 360px) {
+  .nombres { font-size: 64px; }
+  .titulo,
+  .titulo-script { font-size: 48px; }
+  .contador-celda strong { font-size: 22px; }
+  .itinerario-item { padding-left: 60px; }
+}
+
+/* MARK: RESPONSIVO · pantallas bajitas (apertura y portada) */
+@media (max-height: 700px) {
+  .corona { width: min(72vw, 270px); }
+  .nombres { font-size: 62px; }
+  .portada-escena { padding-top: 60px; }
+}

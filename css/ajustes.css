@@ -1,0 +1,13 @@
+/* MARK: AJUSTES DE ESTE DEMO · XV años de primavera entre almendros
+   Cambia aquí los colores; el diseño vive en /Assets/boda/almendro/css/almendro.css
+   --fondo-before = acuarela rosa con ramas de almendro */
+:root {
+  --fondo-before: url("../acuarela.webp");
+  --rosa-palo: #f4c9cf;
+  --rosa: #d98a9a;
+  --rosa-hondo: #b0596d;
+  --crema: #fffaf6;
+  --cafe: #6b4a3a;
+  --salvia: #a8b89a;
+  --oro: #c8a46a;
+}

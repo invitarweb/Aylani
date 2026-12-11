@@ -1,0 +1,18 @@
+.pistache-credit-brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  vertical-align: middle;
+}
+
+.pistache-credit-logo {
+  display: inline-block;
+  width: clamp(16px, 4vw, 22px);
+  height: clamp(16px, 4vw, 22px);
+  max-width: 22px;
+  max-height: 22px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
